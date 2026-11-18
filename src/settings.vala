@@ -540,7 +540,11 @@ namespace Terminus {
         factory_setup(Gtk.ListItemFactory factory,
                       Gtk.ListItem        item)
         {
-            item.set_child(new Gtk.Label(""));
+            var label = new Gtk.Label("");
+            label.set_justify(Gtk.Justification.LEFT);
+            label.set_halign(Gtk.Align.START);
+            label.set_hexpand(true);
+            item.set_child(label);
         }
 
         private void
