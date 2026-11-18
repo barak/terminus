@@ -350,7 +350,7 @@ namespace Terminus {
 
     /**
      * Ensures that the palette stored in the settings is valid
-     * If not, replaces the ofending elements
+     * If not, replaces the offending elements
      */
     bool
     check_palette()
