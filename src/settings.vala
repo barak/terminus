@@ -348,6 +348,8 @@ namespace Terminus {
                 var new_settings = new GLib.Variant.array(new GLib.VariantType("(sss)"), entries);
                 Terminus.settings.set_value("macros", new_settings);
                 this.update_macros_list();
+                this.macro_keybinding.text = "";
+                this.macro_command.text = "";
             });
 
             this.add_macro.sensitive = false;
@@ -485,6 +487,7 @@ namespace Terminus {
 
             this.macros_model = new Gtk.SingleSelection(this.macros_store);
             this.update_macros_list();
+            this.macros_model.selection_changed.connect(this.macro_selection_changed);
             // Populate the macros Gtk.ColumnView
             var macro_factory = new Gtk.SignalListItemFactory();
             macro_factory.setup.connect((factory, object) => this.factory_setup(factory, object as Gtk.ListItem));
@@ -671,6 +674,17 @@ namespace Terminus {
                 counter++;
             }
             return selected;
+        }
+
+        private void
+        macro_selection_changed(uint position, uint n_items)
+        {
+            var item = this.macros_model.get_selected_item() as Gtk.StringList;
+            if (item == null) {
+                return;
+            }
+            this.macro_keybinding.text = item.get_string(0);
+            this.macro_command.text = item.get_string(1);
         }
 
         private void
