@@ -1,7 +1,7 @@
 ### AutoVala Project ###
 autovala_version: 30
 project_name: terminus
-project_version: 3.14.0
+project_version: 3.15.0
 vala_version: 0.30
 
 custom: terminus_gnome_shell45/extension.js share/gnome-shell/extensions/showTerminusQuakeWindow@rastersoft.com

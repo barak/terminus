@@ -1,3 +1,9 @@
+terminus (3.15.0-Debian1) sid; urgency=low
+
+  * Allow to edit macros
+
+ -- Sergio Costas Rodriguez <raster@rastersoft.com>  Wed, 18 Nov 2026 23:55:00 +0200
+
 terminus (3.14.1-Debian1) sid; urgency=low
 
   * Updated translations
