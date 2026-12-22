@@ -1,5 +1,7 @@
 # History of versions #
 
+* Version 3.15.0 (2026-11-18)
+  * Allow to edit macros
 * Version 3.14.1 (2026-09-29)
   * Updated translations
 * Version 3.14.0 (2026-09-28)

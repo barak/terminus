@@ -160,10 +160,17 @@ export default class TerminusClass {
 
     _set_window_size(window) {
         let area = window.get_work_area_current_monitor();
+        const monitor = window.get_monitor();
+        const display = window.get_display();
+        const scale = display.get_monitor_scale(monitor);
+        console.log(`Scale: ${scale}; width: ${area.width}`);
         let rectangle = window.get_frame_rect();
+        const width = area.width * scale;
         let margin = 48;
         if (rectangle.height >= (area.height - margin)) {
-            window.move_resize_frame(true, area.x, area.y, area.width, area.height - margin);
+            window.move_resize_frame(true, area.x, area.y, width, area.height - margin);
+        } else if (rectangle.width*scale < width) {
+            window.move_resize_frame(true, area.x, area.y, width, rectangle.height);
         }
     }
 
